@@ -1,10 +1,10 @@
 import type { ApiErrorResponse, ComponentsResponse, SimulateRequest, SimulationReport } from './types'
 
-// Default matches the backend's dev port. Port 8080 is avoided by default
-// since it's intercepted by endpoint-security software on some machines
-// (see README) — override with VITE_API_BASE_URL if your backend runs
-// elsewhere.
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8099'
+// Defaults to the deployed backend. Override with VITE_API_BASE_URL
+// (e.g. http://localhost:8099 for a local backend).
+const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL ?? 'https://architecture-bottleneck-simulator-be.onrender.com'
+).replace(/\/+$/, '')
 
 export class ApiError extends Error {
   status: number
